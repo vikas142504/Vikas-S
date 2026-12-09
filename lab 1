@@ -1,0 +1,175 @@
+1. Classical Probability – Sample Space
+Experiment: Tossing two coins simultaneously.
+
+Output:
+
+[('H', 'H'), ('H', 'T'), ('T', 'H'), ('T', 'T')]
+
+Observations:
+- When two coins are tossed together, we get a total of four possible outcomes.
+- These outcomes are HH, HT, TH and TT.
+- Since both coins are fair, all four outcomes have an equal chance of occurring.
+- From this, we can understand that sample space is nothing but the collection of all possible outcomes of an experiment.
+- Classical probability is calculated by dividing the favourable outcomes by the total number of possible outcomes.
+Effect of varying parameters:
+- When we increase the number of coins, the number of possible outcomes also increases.
+- For n coins, the total number of outcomes will be 2ⁿ.
+- For example, 3 coins give 8 outcomes and 4 coins give 16 outcomes.
+- So, we can see that the number of outcomes increases exponentially as we add more coins.
+2. Classical Probability – Getting Two Heads
+Experiment: Finding the probability of getting two heads when tossing two coins.
+
+Output: P(2 Heads) = 0.25 (25%)
+
+Observations:
+- Out of the four possible outcomes, only HH gives us two heads.
+- So, there is only one favourable outcome out of four possible outcomes.
+- Therefore, the probability is 1/4 = 0.25, which means there is a 25% chance of getting two heads.
+- This is how we calculate the probability of an event using the total number of favourable and possible outcomes.
+Effect of varying parameters:
+- If we increase the number of coins, getting heads on all the coins becomes less likely.
+- This is because the total number of possible outcomes keeps increasing.
+- For n fair coins, the probability of getting all heads is (1/2)ⁿ.
+- Hence, the more coins we toss, the lower the probability of getting heads on every coin.
+3. Classical Probability – Dice Addition Rule
+Experiment: Rolling a fair six-sided die using the addition rule of probability.
+
+Sample Space: 6
+- Event A (Even number): 6, P(A) = 0.5
+- Event B (Number greater than 3): 6, P(B) = 0.5
+- Intersection A ∩ B: 6, P(A ∩ B) = 0.3333
+Output: P(A ∪ B) = 0.6667 (66.67%)
+
+Formula:
+\[
+P(A\cup B)=P(A)+P(B)-P(A\cap B)
+\]
+
+Observations:
+- In this experiment, we consider two events: getting an even number and getting a number greater than 3.
+- Both events have a probability of 0.5.
+- The common outcomes for both events are 4 and 6.
+- While calculating the probability of either event occurring, we subtract the common outcomes because they would otherwise get counted twice.
+- After applying the addition rule, we get the final probability as 0.6667 (66.67%).
+Effect of varying parameters:
+- If we change the conditions of either event, the favourable outcomes will also change.
+- If both events have more common outcomes, the intersection probability increases.
+- If there are no common outcomes between the two events, they are called mutually exclusive events.
+- In that case, we don't need to subtract anything, and the formula becomes P(A ∪ B) = P(A) + P(B).
+4. Empirical Probability
+Experiment: Simulating fair coin tosses with different numbers of trials.
+
+Output:
+Number of trials	Probability of Heads
+10	0.6000
+100	0.4500
+1,000	0.5050
+10,000	0.4940
+
+Observations:
+- In this experiment, we calculate the probability based on the actual results obtained from repeated coin tosses.
+- When the number of trials is only 10, the probability is 0.6000, which is quite far from the theoretical value of 0.5.
+- As we increase the number of trials, the result starts getting closer to 0.5.
+- For 1,000 trials, we get 0.5050, and for 10,000 trials, we get 0.4940.
+- From this, we can understand that performing more trials gives us a better estimate of the actual probability.
+Effect of varying parameters:
+- Increasing the number of trials reduces the variations in the results.
+- When fewer trials are performed, the probability may change more randomly.
+- As the number of trials increases, the result becomes more stable around the theoretical probability of 0.5.
+- However, it doesn't mean the value will continuously increase or decrease. It just gets closer to the actual probability over time.
+5. Bayes' Theorem
+Experiment: Finding the probability of a person having a disease after testing positive.
+
+Given Parameters:
+Parameter	Value	Meaning
+P(Disease)	0.01	1% disease prevalence
+P(Positive | Disease)	0.99	99% test sensitivity
+P(Positive | No Disease)	0.05	5% false-positive rate
+
+Output: P(Disease | Positive) = 0.1667 (16.67%)
+
+Formula:
+\[
+P(D|+)=
+\frac{P(+|D)P(D)}
+{P(+|D)P(D)+P(+|\neg D)P(\neg D)}
+\]
+
+Observations:
+- Before taking the test, the probability of a person having the disease is only 1%.
+- Even though the test has 99% sensitivity, it can still show positive results for people who don't have the disease.
+- Since 99% of the population is healthy, the number of false-positive results becomes higher than the true-positive results in this example.
+- The true-positive value is 0.0099, whereas the false-positive value is 0.0495.
+- After applying Bayes' theorem, we get the probability of actually having the disease as 16.67%, even after getting a positive result.
+- This helps us understand that a positive test result does not always mean that a person has the disease, especially when the disease is rare.
+Effect of varying parameters:
+- If disease prevalence increases, the probability of actually having the disease after testing positive also increases.
+- If disease prevalence decreases, the final probability also decreases.
+- Increasing test sensitivity helps identify more people who actually have the disease.
+- Reducing the false-positive rate improves the result because fewer healthy people are incorrectly identified as positive.
+6. Visualization – Empirical Probability Convergence
+Graph Observations:
+- The blue line represents the probability of getting heads as the number of coin tosses increases.
+- The red dashed line represents the theoretical probability, which is 0.5.
+- Initially, the blue line fluctuates a lot above and below 0.5 because the number of trials is very small.
+- As more coin tosses are performed, these fluctuations gradually become smaller.
+- After around thousands of trials, the line becomes more stable and stays close to 0.5.
+- The logarithmic scale on the X-axis makes it easier to observe both the initial fluctuations and the final convergence.
+- This experiment demonstrates the Law of Large Numbers, where the experimental probability gets closer to the theoretical probability as the number of trials increases.
+What happens when parameters are varied?
+- A. Increasing total trials (n_total): The graph extends further, and the probability becomes more stable around 0.5.
+- B. Decreasing total trials (n_total): The graph ends earlier, and we can see more fluctuations because fewer trials are performed.
+- C. Changing coin bias (p): If we change the probability of getting heads to 0.7 or 0.3, the graph gradually converges towards the respective value instead of 0.5.
+7. Exercise Questions – Observations
+8. Three-Coin Toss Sample Space (2³ = 8 outcomes)
+- When three coins are tossed, we get a total of 8 possible outcomes.
+- The probability of getting 3 heads is 0.125 (1/8).
+- The probability of getting exactly 2 heads is 0.375 (3/8).
+- The probability of getting at least 1 head is 0.875 (7/8).
+- This shows how the probability changes when we increase the number of coins.
+2. Single-Die Events
+- The probability of getting an even number is 0.50.
+- Similarly, the probability of getting an odd number is also 0.50.
+- The probability of getting a number greater than 4 is 0.3333 (2/6).
+- The probability of getting a number less than or equal to 3 is 0.50 (3/6).
+- From these results, we can see how different conditions affect the number of favourable outcomes.
+3. Two-Dice Experiment (6 × 6 = 36 outcomes)
+- When two dice are rolled together, we get 36 possible outcomes.
+- The probability of getting a sum of 7 is 0.1667 (6/36), which is the most likely sum.
+- The probability of getting a sum greater than 8 is 0.2778 (10/36).
+- The probability of getting doubles is 0.1667 (6/36).
+- The probability of getting at least one 6 is 0.3056 (11/36).
+- This experiment shows how we calculate probability when two dice are involved instead of just one.
+4. Law of Large Numbers Simulation (10,000 tosses, seed = 101)
+- In this experiment, we performed 10,000 simulated coin tosses.
+- Initially, the probability keeps fluctuating, but as the number of tosses increases, it gradually approaches 0.5.
+- The fluctuations become smaller with more trials.
+- The logarithmic scale helps us observe the changes in the graph more clearly.
+- This confirms that the experimental probability gets closer to the theoretical probability when we perform a large number of trials.
+5. Conditional Probability with Dice (A: Even, B: Greater than 3)
+- Here, Event A represents getting an even number and Event B represents getting a number greater than 3.
+- Since we already know that the result is greater than 3, we only consider the outcomes 6.
+- Out of these three outcomes, 4 and 6 are even numbers.
+- Therefore, the probability of getting an even number, given that the result is greater than 3, is 2/3 = 0.6667.
+- This shows how the probability of an event changes when we already have information about another event.
+6. Bayes' Theorem – Updated Medical Test
+
+Given:
+- Disease prevalence = 2%
+- Test sensitivity = 95%
+- False-positive rate = 4%
+- In this example, the disease prevalence is increased from 1% to 2%, and the false-positive rate is reduced from 5% to 4%.
+- Because of these changes, the probability of actually having the disease after testing positive increases.
+- After applying Bayes' theorem, we get the final probability as 32.65% (0.326460).
+- This shows how changing the given parameters affects the final probability.
+7. Bayesian Email Spam Filter
+
+Given:
+- P(Spam) = 0.20
+- P("offer" | Spam) = 0.80
+- P("offer" | Ham) = 0.10
+- In this experiment, the initial probability of an email being spam is 20%.
+- The word "offer" has a higher chance of appearing in spam emails compared to normal emails.
+- When this word is found in an email, Bayes' theorem is used to update the probability of that email being spam.
+- The final probability becomes 66.67% (0.6667).
+- This shows how Bayes' theorem can be used in real-life applications like spam detection.
