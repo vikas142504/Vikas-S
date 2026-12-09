@@ -1,0 +1,147 @@
+## Linear Fit
+
+**Parameters:**
+- X range: 1 to 10 (20 evenly spaced points)
+- True underlying model: y = 2.5x + 1.8 + ε, where ε ~ N(0, 5²) (seed = 42)
+
+**Output:**
+- Fitted Equation: y = 1.4490x + 6.7238
+- Coefficient of Determination: R² = 0.5344
+
+**Observations:**
+
+- In this experiment, we used the Least Squares Normal Equations to fit a straight line to the given dataset.
+- The positive slope of 1.4490 shows that Y increases as X increases. The intercept 6.7238 represents the estimated value of Y when X = 0.
+- Since a high amount of random noise (σ = 5) was added to the data, the fitted slope and intercept are different from the original values (a = 2.5, b = 1.8).
+- The R² value of 0.5344 means that the linear model explains 53.44% of the variation in Y. The remaining 46.56% is due to random variation around the fitted line.
+
+**Effect of varying parameters:**
+
+- Increasing noise (σ): Data points become more scattered around the line, increasing the residual error and reducing R².
+- Decreasing noise (σ → 0): Data points move closer to the line. R² approaches 1.0000, and the fitted slope and intercept recover the original values.
+- Increasing slope (a): Makes the fitted line steeper.
+- Changing intercept (b): Shifts the line vertically without changing its slope.
+
+---
+
+## Quadratic Fit
+
+**Parameters:**
+- X range: -3 to +3 (25 points)
+- True relationship: y = 1.5x² - 2x + 3 + ε, where ε ~ N(0, 1²)
+
+**Output:**
+- Fitted Equation: y = 1.5108x² - 2.0773x + 2.7127
+- Coefficient of Determination: R² = 0.9765
+
+**Observations:**
+
+- In this experiment, we fitted a second-degree polynomial using `np.polyfit(x2, y2, 2)`.
+- The resulting graph is a U-shaped parabola. Since the coefficient of x² is positive (1.5108), the parabola opens upwards.
+- The fitted coefficients are close to the original polynomial values (1.5, -2.0, 3.0), showing that the model has estimated the relationship quite accurately.
+- The R² value of 0.9765 means that the quadratic model explains 97.65% of the variation in the dataset.
+
+**Effect of varying parameters:**
+
+- Increasing the x² coefficient: Makes the parabola narrower and steeper.
+- Changing the sign of the x² coefficient to negative: Makes the parabola open downwards.
+- Changing the linear (x) coefficient: Changes the position of the vertex of the parabola.
+- Changing the constant term: Shifts the entire parabola vertically.
+
+---
+
+## Exponential Fit
+
+**Parameters:**
+- X range: 0 to 3 (20 points)
+- True relationship: y = 2.0 × e^(0.8x) + ε, where ε ~ N(0, 0.5²)
+- Linearization used: ln(y) = ln(a) + bx
+
+**Output:**
+- Fitted Equation: y = 1.8999 × e^(0.8231x)
+- Coefficient of Determination: R² = 0.9943
+
+**Observations:**
+
+- In this experiment, we converted the exponential equation y = ae^(bx) into a linear form by taking the natural logarithm of y.
+- This gives ln(y) = ln(a) + bx, which allows us to perform linear regression using ln(y) and x.
+- After converting the fitted intercept back using a = e^c⁰, we obtained a scale factor of 1.8999, which is close to the original value of 2.0. The estimated growth rate is 0.8231, which is also close to the original value of 0.8.
+- From the graph, we can see that the curve rises faster as X increases, showing exponential growth.
+- The R² value of 0.9943 means that the model explains 99.43% of the variation in the dataset, giving a very good fit.
+
+**Effect of varying parameters:**
+
+- Increasing the growth rate (b > 0): Makes the curve rise more steeply and increases the rate of growth.
+- Setting b < 0: Changes exponential growth into exponential decay, where the curve gradually approaches zero.
+- Varying the scale factor (a): Changes the overall height of the curve and determines the y-intercept when x = 0.
+
+---
+
+## Power Fit
+
+**Parameters:**
+- X range: 0.5 to 5.0 (20 points)
+- True relationship: y = 1.5 × x^2.3 + ε, where ε ~ N(0, 0.5²)
+- Log-log linearization used: ln(y) = ln(a) + b ln(x)
+
+**Output:**
+- Fitted Equation: y = 2.0010 × x^2.0478
+- Coefficient of Determination: R² = 0.9831
+
+**Observations:**
+
+- In this experiment, we applied logarithms to both X and Y to convert the power equation y = ax^b into a linear form.
+- The transformed equation becomes ln(y) = ln(a) + b ln(x), which makes it possible to estimate the exponent and scaling constant using linear fitting.
+- The fitted exponent is 2.0478 and the scaling constant is 2.0010. These values show that the curve increases rapidly as X increases from 0.5 to 5.
+- There are some differences between the fitted values and the original values (1.5 and 2.3). This is mainly because the added noise can have a greater effect on smaller X values after applying the logarithmic transformation.
+- Even with these differences, the R² value of 0.9831 shows that the model explains 98.31% of the variation in the dataset.
+
+**Effect of varying parameters:**
+
+- Increasing the exponent (b): Makes the curve rise more steeply, especially when X > 1.
+- Setting b = 1: Changes the power curve into a straight line passing through the origin (y = ax).
+
+**Note on domain:** Log-log linearization requires both X and Y to be positive (x > 0 and y > 0). If added noise makes any yᵢ ≤ 0, its logarithm cannot be calculated. This results in an undefined value (NaN).
+
+---
+
+## Visualization – 2×2 Comparison of Curve Fitting Models
+
+**Graph Observations:**
+
+- **Top-Left (Linear Fit):** The blue scatter points are spread around the red regression line. The green dashed vertical lines show the residuals (yᵢ - ŷᵢ), which represent the difference between the actual and predicted values.
+- **Top-Right (Quadratic Fit):** The blue data points are close to the red U-shaped parabola across the range [-3, 3]. This matches the high R² value of 0.9765.
+- **Bottom-Left (Exponential Fit):** The points follow a smooth, upward J-shaped curve with very little deviation, giving an R² value of 0.9943.
+- **Bottom-Right (Power Fit):** The points follow a rising power curve from X = 0.5 to 5.0 and remain close to the fitted curve, with an R² value of 0.9831.
+
+---
+
+## Exercise Questions Observations (Program4_Exercise.ipynb)
+
+**Q1 – Linear Fit with High Noise (σ = 5):**
+
+The fitted equation is y = 1.4490x + 6.7238 with R² = 0.5344. The graph shows considerable vertical residuals because of the high amount of noise in the data.
+
+**Q2 – Linear Fit with Zero Noise (σ = 0):**
+
+When no noise is added, the model recovers the exact original equation y = 2.5000x + 1.8000. The R² value is 1.0000, and there are no residual errors.
+
+**Q3 – Quadratic Fit on Degree-1 Base Data:**
+
+The original relationship is y = 1.5x - 2x + 3 + ε = -0.5x + 3 + ε. When we fit a degree-2 polynomial to this data, the quadratic coefficient is almost zero.
+
+The fitted equation is y = -0.0092x² - 0.4984x + 2.9224, with R² = 0.5567. This shows that the fitted curve is almost a straight line because the original data has a linear relationship.
+
+**Q4 – Quadratic Fit on Degree-15 Base Data:**
+
+The original relationship contains a degree-15 term. A degree-2 polynomial cannot properly capture the extreme behaviour of this function near the ends of the range (±3¹⁵). As a result, the model underfits the data, giving an R² value of 0.3551.
+
+**Q5 – Exponential Decay (b = -0.8, low noise σ = 0.02):**
+
+In this exercise, we used a negative growth rate to fit an exponential decay curve. The fitted equation is y = 1.9713 × e^(-0.7896x), with R² = 0.9989. The result closely matches the original decay relationship.
+
+**Q6 – Power Fit with Exponent 1 and Additive Noise (σ = 0.5):**
+
+When fitting a power model with an exponent of 1, some negative noise at small X values makes at least one yᵢ value zero or negative. Since the logarithm of a non-positive value cannot be calculated, Python produces a RuntimeWarning: invalid value encountered in log and returns NaN.
+
+This demonstrates an important limitation of log-linearization: it may fail when noisy data contains zero or negative Y values, especially when the original values are small.
