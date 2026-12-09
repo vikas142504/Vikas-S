@@ -1,0 +1,165 @@
+## Pearson Correlation Coefficient
+
+**Dataset:** Study Hours (X) vs. Exam Marks (Y) for 10 students.
+
+- X = [2, 3, 5, 6, 7, 8, 9, 10, 11, 12]
+- Y = [45, 50, 60, 65, 70, 75, 78, 82, 88, 92]
+
+**Output:**
+- Manual Pearson correlation (r): 0.998829
+- SciPy Pearson correlation (`scipy.stats.pearsonr`): 0.998829
+- p-value: 0.000000 (p < 10⁻⁶)
+
+**Observations:**
+
+- In this experiment, we used Pearson's correlation coefficient (r) to measure the strength and direction of the linear relationship between two continuous variables. Its value ranges from -1 to +1.
+- Here, the value of r = 0.998829 is very close to +1. This shows a very strong positive linear relationship between study hours and exam marks. As study hours increase, exam marks also increase.
+- The manual calculation using covariance and standard deviation gives the same result as `scipy.stats.pearsonr`, which confirms that the calculation is correct.
+- The p-value of 0.000000 (less than 10⁻⁶) indicates that the correlation is highly statistically significant.
+
+**Effect of varying parameters:**
+
+- Stronger linear relationship: Makes r move closer to +1 for a positive relationship or -1 for a negative relationship.
+- Adding outliers or random variation: Weakens the linear relationship, moving r closer to 0 and generally increasing the p-value.
+
+---
+
+## Regression Coefficients & OLS Verification
+
+**Output:**
+
+| Metric | Value | Meaning |
+|---|---:|---|
+| bᵧₓ (Slope of Y on X) | 4.6703 | Marks gained per additional study hour |
+| bₓᵧ (Slope of X on Y) | 0.2136 | Study hours change per unit mark |
+| R² = bᵧₓ × bₓᵧ | 0.9977 | Proportion of variance explained (r²) |
+
+**Observations:**
+
+- The regression slope bᵧₓ = 4.6703 means that for every additional hour of study, the predicted exam score increases by approximately 4.67 marks.
+- The other slope, bₓᵧ = 0.2136, shows the estimated change in study hours for each one-mark increase when X is predicted using Y.
+- When we multiply the two regression slopes, we get 4.6703 × 0.2136 = 0.9977 = r². This verifies the relationship between the two regression slopes and Pearson's correlation coefficient.
+- The `statsmodels.api.OLS` summary also gives nearly the same results, confirming the intercept (36.4066), slope (4.6703), and high R² value (0.998).
+
+---
+
+## Regression Equations
+
+**Output:**
+- Line of Y on X: y = 4.6703x + 36.4066
+- Line of X on Y: x = 0.2136y - 7.7600
+
+**Observations:**
+
+- In this experiment, we obtained two regression lines depending on which variable is being predicted.
+- The Y-on-X line minimizes the vertical errors, while the X-on-Y line minimizes the horizontal errors.
+- Both regression lines pass through the mean point of the dataset, (x̄, ȳ) = (7.3, 70.5).
+- Since r ≈ 0.9988 is very close to +1, the two regression lines are almost overlapping, showing a very strong positive relationship.
+
+**Effect of varying parameters:**
+
+- When |r| = 1: Both regression lines overlap completely.
+- As |r| approaches 0: The angle between the two regression lines increases, and they become perpendicular when r = 0.
+
+---
+
+## Prediction
+
+**Input:** Study Hours x = 7.5
+
+**Output:** Predicted marks for 7.5 hours = 71.43
+
+**Observations:**
+
+- In this experiment, we used the Y-on-X regression equation to predict the exam marks for a student who studies for 7.5 hours.
+- By substituting x = 7.5 into the equation, we get:
+
+  ŷ = 4.6703(7.5) + 36.4066 = 71.43
+
+- Since 7.5 hours falls within the observed study-hour range of [2, 12], this is an interpolation rather than an extrapolation.
+- The prediction is supported by the high R² value of 0.9977, which indicates that the fitted line explains most of the variation in exam marks.
+
+---
+
+## Spearman Rank Correlation
+
+**Data:** Rankings of 10 items by Judge A and Judge B.
+
+- Judge A: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+- Judge B: [3, 4, 2, 1, 5, 8, 7, 6, 9, 10]
+
+**Output:**
+- Manual Spearman ρ: 0.842424
+- SciPy Spearman ρ (`scipy.stats.spearmanr`): 0.842424
+
+**Formula:**
+
+ρ = 1 - (6Σdᵢ²) / (n(n² - 1))
+
+**Observations:**
+
+- In this experiment, we used Spearman's rank correlation to measure how closely two sets of rankings agree. Unlike Pearson's correlation, it measures the strength of a monotonic relationship and does not require a linear relationship.
+- The value ρ = 0.842424 shows a strong positive agreement between Judge A and Judge B.
+- Both judges have similar rankings for the top, middle (5), and bottom (9, 10) positions, even though there are a few changes in the rankings among items 1 to 4 and 6 to 8.
+- The manual calculation using rank differences gives the same result as `scipy.stats.spearmanr`, confirming the implementation.
+
+---
+
+## Diagnostic Visualizations (lab_Program5.ipynb)
+
+**Graph 1 – Regression Lines:**
+
+The blue data points are closely grouped around both the red Y-on-X line and the green X-on-Y line. Both lines intersect at the black star, which represents the mean point (x̄, ȳ) = (7.3, 70.5).
+
+**Graph 2 – Residual Plot:**
+
+The purple residual points (yᵢ - ŷᵢ) are small and mostly lie within approximately ±1.2 marks. They are scattered around the red dashed zero-error line without any clear pattern or curvature. This indicates that the linear model fits the data well. Positive residuals indicate underprediction, while negative residuals indicate overprediction.
+
+**Graph 3 – Spearman Rank Plot:**
+
+The green rank pairs are close to the upward red dashed line y = x, which represents perfect agreement between the two judges. This visually supports the positive Spearman correlation value of ρ = 0.8424.
+
+---
+
+## Exercise Notebooks Observations
+
+### 1. Program5_Exercise1.ipynb (Outlier Sensitivity, Extrapolation & Rank Reversal)
+
+**Q1 – Outlier Injection (Replacing final mark 92 at x = 12 with 40):**
+
+- In this exercise, we replaced the final exam mark of 92 with 40, introducing one major outlier into the dataset.
+- Because of this single outlier, Pearson's r dropped from 0.998829 to 0.456497, and the p-value increased to 0.184780, meaning the correlation was no longer statistically significant.
+- The R² value also decreased from 0.9977 to 0.2084, showing that the linear model now explains much less of the variation.
+- The new Y-on-X regression equation became y = 2.2288x + 49.0300. The two regression lines also moved further apart around the new mean point (x̄, ȳ) = (7.3, 65.3).
+- The residual plot shows a large negative residual at x = 12, where the model overpredicts the actual mark by approximately 35.8 marks.
+
+**Q2 – Interpolation vs. Extrapolation (x = 4 vs. x = 15 hours):**
+
+- For 4 study hours, the predicted mark is 57.95. Since this value falls within the observed range [2, 12], it is an interpolation.
+- For 15 study hours, the predicted mark is 82.46. Since this value is outside the observed range, it is an extrapolation.
+- This shows that predictions within the available data range are generally more reliable, while predictions outside the range should be treated carefully because the existing linear trend may not continue.
+
+**Q3 – Reversing Judge B's Ranks ([10, 9, 6, 7, 8, 5, 1, 2, 4, 3]):**
+
+- When we reversed Judge B's rankings, the direction of the relationship changed completely.
+- Spearman's ρ changed from +0.842424 to -0.842424, showing that a strong positive rank relationship became a strong negative rank relationship.
+
+### 2. Program5_Exercise2.ipynb (EV Battery Charge % vs. Driving Range km)
+
+**Correlation Analysis:**
+
+- In this exercise, we studied the relationship between EV battery charge percentage and driving range.
+- The battery levels ranged from 10% to 100%, while the driving range varied from 28 km to 302 km.
+- Pearson's r = 0.999563 (p = 0.000000), showing an extremely strong positive linear relationship.
+- Spearman's ρ = 1.000000 confirms that the relationship is strictly increasing across the given data.
+
+**Simple Linear Regression:**
+
+- The fitted regression equation is y = 3.0224x - 0.9333.
+- This means that for every 1% increase in battery charge, the predicted driving range increases by approximately 3.02 km.
+
+**Prediction & Evaluation:**
+
+- At 75% battery charge, the predicted driving range is 225.75 km. Since 75% is within the observed battery range, this is an interpolation.
+- The model gives an MSE of 6.5952 and an R² value of 0.999126, meaning it explains approximately 99.91% of the variation in driving range.
+- The residuals are also closely scattered around zero, showing that the fitted regression model performs well on this dataset.
